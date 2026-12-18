@@ -1,0 +1,2 @@
+train_accuracy,accuracy,precision,recall,f1,roc_auc
+0.849,0.8375,0.6944,0.4717,0.5618,0.8662
