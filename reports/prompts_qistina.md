@@ -89,5 +89,5 @@ than they would with real customer data.
 ## 2 - Coding and writing assistance
 - **Dates:** 3-11 Dec 2026
 - **Tool / model:** Claude (Cowork)
-- **Purpose:** Help check and debug the code in notebook 05 (Random Forest and XGBoost tuning, threshold analysis, feature importance, SHAP) and draft the observation text
-- **Human review / edits:** I wrote all the code myself and checked the outputs, and the observations were checked against the results from my own run.
+- **Purpose:** Write the draft code for notebook 05, help debug it, and draft the observation text
+- **Human review / edits:** Claude wrote the draft code. I removed the parts I thought were not necessary, changed some of the code, ran every cell myself and checked the outputs. The observations were checked against the results from my own run.

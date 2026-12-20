@@ -1,10 +1,30 @@
-pandas
-numpy
-scikit-learn
-xgboost
-matplotlib
-seaborn
-shap
+# WIE3007 Data Mining Group Project - Python packages
+# Tested with Python 3.12 to 3.15
+# Install with: pip install -r requirements.txt
+
+# Data handling
+pandas==3.1.2
+numpy==2.5.5
+scipy==1.18.1
+
+# Machine learning models
+# scikit-learn and xgboost must match these versions, otherwise the saved
+# models in models/*.joblib may not load correctly
+scikit-learn==1.9.1
+xgboost==3.4.1
+joblib==1.6.0
+
+# Model interpretation
+shap==0.54.1
+
+# Charts
+matplotlib==3.11.2
+seaborn==0.13.2
+
+# LLM / SLM features from customer feedback
 transformers
 torch
-jupyter
+
+# Running the notebooks in Jupyter or VS Code
+jupyter==1.1.1
+ipykernel==7.4.0
