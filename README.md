@@ -1,27 +1,118 @@
-# WIE3007 Data Mining - Group Project
+# Loan Default Prediction Using GenAI-Simulated Data and LLM-Derived Features
 
-## Team
-| Member | Role | Model(s) |
+WIE3007 Data Mining and Warehousing, Group Project
+Semester 1, Session 2026/2027
+Lecturer: Dr. Fairuz Amalina Narudin
+
+## About the Project
+For this project, we tried to predict whether a bank loan customer will **default** on their loan (1) or not (0).
+
+Since we could not use real bank data, we generated our own dataset of 1,200 Malaysian loan customers using a generative AI model (Claude Sonnet 5.5). Each customer also has a short feedback comment written in their own voice. We then used small language models to turn this text into extra features, such as sentiment and risk level, and checked whether these features actually help the models.
+
+We built five models in total: a **Decision Tree** as our baseline, plus **Logistic Regression**, **Random Forest**, **XGBoost** and an **MLP** neural network. At the end, we compared all five models and used an LLM to help us explain the results. We checked every number in the LLM's answer against our own notebooks before using it.
+
+## Team Members
+| Member | GitHub | Branch | What they worked on | Model(s) |
+|---|---|---|---|---|
+| Muaz Zikry bin Samsul | muazzikryy | `muaz-dataset`, `muaz-decision-tree` | Dataset simulation | Decision Tree (baseline) |
+| Muhammad Adam Harith bin Mohd Zaki | Adamharith2005 | `adam-feature-eng`, `adam-logistic-regression` | EDA, LLM features and the shared preprocessing pipeline | Logistic Regression |
+| Qistina Aqilah binti Abdul Razak Tuah | qist-tuah | `qistina-ensemble-models` | Ensemble models, SHAP interpretation and repo setup | Random Forest, XGBoost |
+| Muhammad Aliff Adam bin Sultan | alepadam | `Neural-Network-Evaluation` | Shared evaluation template and final model comparison | MLP |
+
+## Our Dataset
+- 1,200 customers and 13 columns, generated in 12 batches of 100 (saved in `data/raw/batches/`)
+- The target column is `default`. About 22% of the customers defaulted, so the data is a bit imbalanced
+- The columns cover age, annual income, loan amount, loan term, credit score, existing debts, employment years, employment type, region, loan purpose and a free-text `customer_feedback`
+- The prompt we used to generate the data is in `reports/prompts_muaz.md`
+
+## Features from LLMs / SLMs
+We used the `customer_feedback` text to create these new features:
+
+| Feature | Model used | How it was made |
 |---|---|---|
-| Muaz Zikry Bin Samsul | Dataset Simulation | Decision Tree (baseline) |
-| Muhammad Adam Harith Bin Mohd Zaki | LLM Feature Engineering + EDA | Logistic Regression |
-| Qistina Aqilah Binti Abdul Razak Tuah | Ensemble Models + Interpretation | Random Forest, XGBoost |
-| Muhammad Aliff Adam Bin Sultan | Neural Network + Evaluation | MLP |
+| `sentiment`, `sentiment_score` | cardiffnlp/twitter-roberta-base-sentiment-latest | Labels each comment as negative, neutral or positive |
+| `risk_category`, `risk_confidence` | facebook/bart-large-mnli | Zero-shot classification into Low, Medium or High risk |
+| `customer_segment` | K-Means (k = 4) + Claude | We grouped customers with K-Means, then asked an LLM to suggest a name for each group |
+
+We also added two financial ratios ourselves: `debt_to_income` and `loan_to_income`.
+
+## Results
+All models were tested on the same test set of 240 customers, and 53 of them defaulted.
+
+**Results at the default 0.5 threshold**
+
+| Model | Accuracy | Precision | Recall | F1 | ROC-AUC |
+|---|---|---|---|---|---|
+| Decision Tree (baseline) | 0.708 | 0.416 | 0.792 | 0.545 | 0.782 |
+| Logistic Regression | 0.754 | 0.467 | 0.811 | 0.593 | 0.864 |
+| Random Forest | 0.800 | 0.549 | 0.528 | 0.538 | 0.838 |
+| XGBoost | 0.821 | 0.750 | 0.283 | 0.411 | 0.855 |
+| MLP | 0.838 | 0.694 | 0.472 | 0.562 | 0.866 |
+
+**Results after tuning each model's threshold**
+
+We chose each model's threshold using cross-validation on the training set only, so the test set was not used for this.
+
+| Model | Threshold | Precision | Recall | F1 | Defaulters caught | False alarms |
+|---|---|---|---|---|---|---|
+| Logistic Regression | 0.61 | 0.594 | 0.717 | **0.650** | 38 / 53 | 26 |
+| MLP | 0.34 | 0.603 | 0.660 | 0.631 | 35 / 53 | 23 |
+| XGBoost | 0.25 | 0.544 | 0.698 | 0.612 | 37 / 53 | 31 |
+| Random Forest | 0.43 | 0.536 | 0.698 | 0.607 | 37 / 53 | 32 |
+| Decision Tree | 0.63 | 0.545 | 0.453 | 0.495 | 24 / 53 | 20 |
+
+**What we found**
+- The MLP, Logistic Regression and XGBoost were almost equally good at ranking risky customers. Their ROC-AUC differences were within the bootstrap confidence intervals, so our test set cannot really tell them apart
+- Accuracy alone was misleading here. For example, XGBoost had 82.1% accuracy at the 0.5 threshold but only caught 15 of the 53 defaulters
+- After tuning the thresholds, **Logistic Regression at a threshold of 0.61** gave the best F1 (0.650). It also barely overfits, and its coefficients are easy to explain, so this is the model we recommend
+- Credit score, debt-to-income ratio and the LLM-based sentiment feature came up as strong predictors across the models
+
+The full comparison is in `notebooks/07_evaluation_comparison.ipynb`.
 
 ## Folder Structure
-- `data/raw/` - simulated dataset
-- `data/processed/` - cleaned data with LLM features
-- `notebooks/` - one notebook per task
-- `src/` - shared functions (preprocessing pipeline, evaluation)
-- `models/` - saved models
-- `figures/` - charts for the report
-- `reports/` - final report
+```
+data/
+  raw/batches/        the 12 batches generated by the GenAI model
+  processed/          merged dataset, dataset with LLM features, train and test sets
+notebooks/            one notebook for each part of the project
+src/
+  preprocessing.py    shared train/test split and preprocessing pipeline
+  evaluation.py       shared metrics, plots, threshold tuning and saving
+models/               saved models, metrics and test-set predictions
+figures/              all the charts used in our report
+reports/              AI usage logs (prompts_*.md) and the final report
+```
 
-## Setup
-pip install -r requirements.txt
+## How to Run
+1. Clone the repo and set up a virtual environment:
+   ```bash
+   git clone https://github.com/qist-tuah/wie3007-data-mining-project.git
+   cd wie3007-data-mining-project
+   python -m venv .venv
+   source .venv/bin/activate        # on Windows: .venv\Scripts\activate
+   pip install -r requirements.txt
+   ```
+2. Run the notebooks in this order:
 
-## Workflow
-1. Never push directly to `main`
-2. Work on your own branch: `memberX-task`
-3. Open a Pull Request to merge into `main`
-4. At least 1 other member reviews before merging
+| No. | Notebook | Done by | What it does |
+|---|---|---|---|
+| 01 | `01_dataset_simulation.ipynb` | Muaz | Combines the 12 batches into `data/processed/loan_data.csv` |
+| 02 | `02_feature_engineering_eda.ipynb` | Adam | EDA, LLM features and the train/test split |
+| 03 | `03_decision_tree.ipynb` | Muaz | Decision Tree baseline |
+| 04 | `04_logistic_regression.ipynb` | Adam | Logistic Regression |
+| 05 | `05_random_forest_xgboost.ipynb` | Qistina | Random Forest, XGBoost and SHAP |
+| 06 | `06_mlp.ipynb` | Aliff | MLP neural network |
+| 07 | `07_evaluation_comparison.ipynb` | Aliff | Final comparison of all five models |
+
+Notebook 02 downloads two models from Hugging Face the first time you run it, so you need an internet connection. We used `random_state=42` for the split and all the models, so the results should be the same when you run them again.
+
+## How We Worked as a Team
+1. Each of us worked on our own branch (listed in the table above), and nobody pushed directly to `main`
+2. When a part was ready, we opened a Pull Request to merge it into `main`
+3. At least one other member had to review and approve the Pull Request before it was merged
+
+## Use of AI
+We recorded every use of AI tools in `reports/prompts_<name>.md`. Each log shows the tool we used, what we used it for, the prompt, and how we checked the output. The same information is also declared in Section 9.0 and Appendix B of our report.
+
+## Report
+Final report: `reports/WIE3007_Group_Report.pdf` (will be added after the report is finished)
