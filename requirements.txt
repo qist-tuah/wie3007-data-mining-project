@@ -22,8 +22,8 @@ matplotlib==3.11.2
 seaborn==0.13.2
 
 # LLM / SLM features from customer feedback
-transformers
-torch
+transformers==5.24.0
+torch==2.15.0
 
 # Running the notebooks in Jupyter or VS Code
 jupyter==1.1.1
