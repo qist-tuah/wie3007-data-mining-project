@@ -1,0 +1,6 @@
+model,threshold,CV F1 (train),accuracy,precision,recall,f1,defaulters caught,false alarms
+Logistic Regression,0.61,0.608,0.829,0.594,0.717,0.65,38 / 53,26
+MLP,0.34,0.599,0.829,0.603,0.66,0.631,35 / 53,23
+XGBoost,0.25,0.598,0.804,0.544,0.698,0.612,37 / 53,31
+Random Forest,0.43,0.585,0.8,0.536,0.698,0.607,37 / 53,32
+Decision Tree,0.63,0.584,0.796,0.545,0.453,0.495,24 / 53,20
