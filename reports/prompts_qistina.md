@@ -88,6 +88,14 @@ than they would with real customer data.
 
 ## 2 - Coding and writing assistance
 - **Dates:** 3-11 Dec 2026
-- **Tool / model:** Claude (Cowork)
+- **Tool / model:** Claude Opus 5.5
 - **Purpose:** Write the draft code for notebook 05, help debug it, and draft the observation text
 - **Human review / edits:** Claude wrote the draft code. I removed the parts I thought were not necessary, changed some of the code, ran every cell myself and checked the outputs. The observations were checked against the results from my own run.
+
+
+## 3 - Report writing assistance
+- **Dates:** 20-26 Dec 2026
+- **Tool / model:** Claude Opus 5.5
+- **Purpose:** Help draft and edit my report sections (5.4 Random Forest and XGBoost, 6.3 Feature Importance and Model Interpretation, 6.4 LLM-Supported Insights, 7.0 Business Insights, 8.0 Conclusion and 10.0 GitHub Contribution Summary), and draft the README and requirements.txt
+- **Input:** The results from notebooks 05 and 07, the saved comparison tables in `models/`, and the commit and Pull Request history of the repository
+- **Human review / edits:** I checked every number against notebooks 05 and 07 and edited the wording to match our results. I also checked the commit and PR counts in Table 7 against GitHub.
