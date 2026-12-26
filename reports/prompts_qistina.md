@@ -2,7 +2,7 @@
 
 ## 1 - LLM-assisted interpretation of the results
 - **Date:** 11 Dec 2026
-- **Tool / model:** Claude (claude.ai), used in a separate new chat that contained only the prompt below
+- **Tool / model:** Claude Opus 5.5, used in a separate new chat that contained only the prompt below
 - **Purpose:** Summarise the model results and feature importance for a non-technical audience, and suggest business recommendations and limitations
 - **Input:** The prompt is built automatically in notebook 05 (section 11.3) from the saved results, so it only contains numbers the models actually produced: the test-set comparison of the Decision Tree, Random Forest and XGBoost, the threshold analysis and the XGBoost SHAP feature importance
 - **Prompt:**
