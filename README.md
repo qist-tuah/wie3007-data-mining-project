@@ -14,7 +14,7 @@ We built five models in total: a **Decision Tree** as our baseline, plus **Logis
 ## Team Members
 | Member | GitHub | Branch | What they worked on | Model(s) |
 |---|---|---|---|---|
-| Muaz Zikry bin Syamsul | muazzikryy | `muaz-dataset`, `muaz-decision-tree` | Dataset simulation | Decision Tree (baseline) |
+| Muaz Zikry bin Syamsul | muazzikryy | `muaz-dataset`, `muaz-decision-tree`, `muaz-report` | Dataset simulation | Decision Tree (baseline) |
 | Muhammad Adam Harith bin Mohd Zaki | Adamharith2005 | `adam-feature-eng`, `adam-logistic-regression` | EDA, LLM features and the shared preprocessing pipeline | Logistic Regression |
 | Qistina Aqilah binti Abdul Razak Tuah | qist-tuah | `qistina-ensemble-models` | Ensemble models, SHAP interpretation and repo setup | Random Forest, XGBoost |
 | Muhammad Aliff Adam bin Sultan | alepadam | `Neural-Network-Evaluation` | Shared evaluation template and final model comparison | MLP |
